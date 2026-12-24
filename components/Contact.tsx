@@ -2,27 +2,38 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  CONTACT_EMAIL,
+  CONTACT_LIMITS,
+  sendContactMessage,
+  type SendResult,
+} from "@/lib/contact";
+
+const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState<"idle" | "sending" | SendResult>("idle");
+  const isSending = status === "sending";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Add your form submission logic here
-    console.log("Form submitted:", formData);
-    alert("Thank you for your message! I'll get back to you soon.");
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    if (isSending) return;
+    const botcheck = new FormData(e.currentTarget).has("botcheck");
+
+    setStatus("sending");
+    const result = await sendContactMessage({ ...formData, botcheck });
+    // Keep what the visitor typed unless the message really went out.
+    if (result === "sent") setFormData(EMPTY_FORM);
+    setStatus(result);
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    // A new message is being written, so the last confirmation no longer applies.
+    if (status === "sent") setStatus("idle");
   };
 
   return (
@@ -66,6 +77,8 @@ const Contact = () => {
               type="text"
               autoComplete="name"
               required
+              readOnly={isSending}
+              maxLength={CONTACT_LIMITS.name}
               value={formData.name}
               onChange={handleChange}
               className="field"
@@ -82,6 +95,8 @@ const Contact = () => {
               type="email"
               autoComplete="email"
               required
+              readOnly={isSending}
+              maxLength={CONTACT_LIMITS.email}
               value={formData.email}
               onChange={handleChange}
               className="field"
@@ -97,6 +112,8 @@ const Contact = () => {
               name="subject"
               type="text"
               required
+              readOnly={isSending}
+              maxLength={CONTACT_LIMITS.subject}
               value={formData.subject}
               onChange={handleChange}
               className="field"
@@ -111,6 +128,8 @@ const Contact = () => {
               id="message"
               name="message"
               required
+              readOnly={isSending}
+              maxLength={CONTACT_LIMITS.message}
               value={formData.message}
               onChange={handleChange}
               rows={6}
@@ -118,9 +137,46 @@ const Contact = () => {
               placeholder="Your message..."
             />
           </div>
-          <Button type="submit" className="sm:col-span-2 sm:justify-self-start">
-            Send Message
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <Button
+            type="submit"
+            aria-disabled={isSending}
+            className="aria-disabled:cursor-wait aria-disabled:opacity-50 sm:col-span-2 sm:justify-self-start"
+          >
+            {isSending ? "Sending..." : "Send Message"}
           </Button>
+          <div role="status" className="sm:col-span-2">
+            {status === "sent" && (
+              <p className="rounded-sm border border-foreground px-4 py-3">
+                <strong className="font-semibold">Message sent.</strong> Thank you! I&apos;ll get
+                back to you soon.
+              </p>
+            )}
+            {(status === "failed" || status === "unknown") && (
+              <p className="rounded-sm border border-foreground px-4 py-3">
+                <strong className="font-semibold">
+                  {status === "failed"
+                    ? "Your message was not sent."
+                    : "I couldn't confirm that your message was sent."}
+                </strong>{" "}
+                What you wrote is still in the form. Please try again, or email me at{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(formData.subject)}`}
+                  className="text-link"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            )}
+          </div>
         </form>
       </div>
     </section>
