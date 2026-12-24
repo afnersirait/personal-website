@@ -44,7 +44,7 @@ export const faqData: FAQItem[] = [
     keywords: ["who is afner", "about afner", "introduce", "tell me about him", "who is he", "summary", "siapa", "perkenalkan"],
     hints: ["who", "afner", "about"],
     question: "Who is Afner Sirait?",
-    answer: "Afner Sirait is a DevSecOps & Data Engineer with 4+ years of experience in cloud and on-premise infrastructure, data pipelines, and data architecture. He is an Electrical Engineering graduate from Universitas Gadjah Mada and currently works as a DevSecOps Engineer at Feedloop.ai.",
+    answer: "Afner Sirait is a DevSecOps & Data Engineer with 4+ years across infrastructure and data engineering. He is an Electrical Engineering graduate from Universitas Gadjah Mada and currently works as a DevSecOps Engineer at Feedloop.ai.",
     category: "about"
   },
   {
