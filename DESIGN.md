@@ -22,7 +22,7 @@ Portfolio all use it.
 | Panel grey (light) and cabinet green-black (dark) | The light grey of electrical cabinets, so neither theme is plain white or plain black. |
 | Buttons are ink on background | Leaves orange and blue free to mean the tracks. |
 | Barlow and Barlow Condensed | Drawn from road signs and equipment plates; the condensed cut fits long job titles on a phone. |
-| 11px bars, 3px corners, no shadows | Bars read as conductors. Only the open chat window casts a shadow, because it sits above the page. |
+| 11px bars, 3px corners, no shadows | Bars read as conductors. Only the open chat window and the "Message sent" notice cast a shadow, because they sit above the page. |
 | Projects are a list, not cards | Eleven projects with no real screenshots yet. Stock photos said nothing about them. |
 | No percentages on skills or languages | "90%" has no scale behind it. The proficiency wording stays. |
 | Contact section flips the theme | It is the one thing the page asks a visitor to do. |

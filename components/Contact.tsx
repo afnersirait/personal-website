@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   CONTACT_EMAIL,
@@ -14,7 +15,19 @@ const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 const Contact = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [status, setStatus] = useState<"idle" | "sending" | SendResult>("idle");
+  const [isReady, setIsReady] = useState(false);
+  const errorRef = useRef<HTMLDivElement>(null);
   const isSending = status === "sending";
+  const hasError = status === "failed" || status === "unknown";
+
+  // Until React has taken over, pressing the button would reload the page and
+  // lose the message, so the button stays off until then.
+  useEffect(() => setIsReady(true), []);
+
+  // On a phone the space under the button is usually below the screen.
+  useEffect(() => {
+    if (hasError) errorRef.current?.scrollIntoView({ block: "nearest" });
+  }, [hasError]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -147,19 +160,14 @@ const Contact = () => {
           />
           <Button
             type="submit"
+            disabled={!isReady}
             aria-disabled={isSending}
             className="aria-disabled:cursor-wait aria-disabled:opacity-50 sm:col-span-2 sm:justify-self-start"
           >
             {isSending ? "Sending..." : "Send Message"}
           </Button>
-          <div role="status" className="sm:col-span-2">
-            {status === "sent" && (
-              <p className="rounded-sm border border-foreground px-4 py-3">
-                <strong className="font-semibold">Message sent.</strong> Thank you! I&apos;ll get
-                back to you soon.
-              </p>
-            )}
-            {(status === "failed" || status === "unknown") && (
+          <div ref={errorRef} role="status" className="scroll-mb-24 sm:col-span-2">
+            {hasError && (
               <p className="rounded-sm border border-foreground px-4 py-3">
                 <strong className="font-semibold">
                   {status === "failed"
@@ -178,6 +186,28 @@ const Contact = () => {
             )}
           </div>
         </form>
+      </div>
+
+      {/* Fixed to the screen, so it shows wherever the visitor has scrolled to.
+          It stays until they close it or start a new message. */}
+      <div role="status" className="fixed inset-x-4 top-[4.5rem] z-50 mx-auto max-w-md">
+        {status === "sent" && (
+          <div className="flex items-start gap-3 rounded-sm border border-background bg-foreground py-2 pl-4 pr-2 text-background shadow-2xl animate-in fade-in slide-in-from-top-4">
+            <Check className="mt-2.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            <p className="flex-1 py-2">
+              <strong className="block font-semibold">Message sent</strong>
+              Thank you! I&apos;ll get back to you soon.
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              aria-label="Close notification"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm transition-colors hover:bg-background/15 focus-visible:outline-background"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
