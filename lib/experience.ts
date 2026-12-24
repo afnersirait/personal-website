@@ -121,7 +121,7 @@ export const experiences: Experience[] = [
     description:
       "Supported data migration and validation activities for enterprise systems, focusing on database migration from on-premise to cloud environments. Learned and applied data analysis techniques using Excel, Python, and SQL.",
     achievements: [
-      "Migrated and verified 20+ ETL stored procedures from AWS Redshift to Snowflake with 100% data integrity.",
+      "Migrated and verified 20+ ETL stored procedures from AWS Redshift to Snowflake.",
       "Utilized Microsoft Excel and Python for data cleansing, preprocessing, and exploratory analysis.",
       "Performed data validation using SQL to compare and synchronize logic between on-premise SQL Server and Snowflake migrated databases.",
     ],
