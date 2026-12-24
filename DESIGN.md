@@ -1,0 +1,35 @@
+# Design
+
+Direction for this site, in the format the anti-slop rules read. This replaces the
+palette and component notes in `guideline/DESIGN_SYSTEM.md`.
+
+**Design read:** a personal portfolio for hiring managers and engineers, in the
+visual language of electrical panels and single-line diagrams.
+**Dial:** ENERGY 2 / RHYTHM 3 / MOTION 2
+
+## Idea
+
+Afner trained as an electrical engineer (control and instrumentation) and has
+moved between infrastructure and data roles. The site draws that as two lanes on
+a time scale. The lane bar is the one recurring motif: hero, About, Resume and
+Portfolio all use it.
+
+## Decisions
+
+| Decision | Reason |
+| --- | --- |
+| Orange means infrastructure, blue means data | Color carries information. It is never used for buttons, links or decoration. The pair also stays distinct for color-blind visitors. |
+| Panel grey (light) and cabinet green-black (dark) | The light grey of electrical cabinets, so neither theme is plain white or plain black. |
+| Buttons are ink on background | Leaves orange and blue free to mean the tracks. |
+| Barlow and Barlow Condensed | Drawn from road signs and equipment plates; the condensed cut fits long job titles on a phone. |
+| 11px bars, 3px corners, no shadows | Bars read as conductors. Only the open chat window casts a shadow, because it sits above the page. |
+| Projects are a list, not cards | Eleven projects with no real screenshots yet. Stock photos said nothing about them. |
+| No percentages on skills or languages | "90%" has no scale behind it. The proficiency wording stays. |
+| Contact section flips the theme | It is the one thing the page asks a visitor to do. |
+| The career track draws in once | It shows the order of the role changes. Nothing else moves, and it is off for `prefers-reduced-motion`. |
+
+## Keeping it up to date
+
+- Work history lives in `lib/experience.ts`. The hero and the Resume section both read it.
+- Raise `LAST_YEAR` in `components/CareerTrack.tsx` each January.
+- Colors are CSS variables in `app/globals.css`. Text colors pass WCAG AA (4.5:1) on both backgrounds in both themes.

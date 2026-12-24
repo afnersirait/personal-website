@@ -59,11 +59,6 @@ export function ThemeProvider({
     },
   };
 
-  // Prevent flash of unstyled content
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
   return (
     <ThemeProviderContext.Provider {...props} value={value}>
       {children}
