@@ -69,6 +69,8 @@ npm install
 # Set up environment variables (for AI chat)
 # Create .env.local and add:
 # GOOGLE_API_KEY=your_gemini_api_key_here
+# For the contact form, also add:
+# RESEND_API_KEY=your_resend_api_key_here
 
 # Run development server
 npm run dev
@@ -93,6 +95,7 @@ For detailed setup instructions, check out the [AI_CHAT_SETUP.md](AI_CHAT_SETUP.
 personal-website/
 ├── app/                    # Next.js 14 App Router
 │   ├── api/chat/          # AI chat API endpoint
+│   ├── api/contact/       # Delivers the contact form
 │   ├── globals.css        # Global styles & animations
 │   ├── layout.tsx         # Root layout
 │   └── page.tsx           # Home page
@@ -106,6 +109,7 @@ personal-website/
 │   ├── ChatAssistant.tsx # AI chatbot
 │   └── ...
 ├── lib/                  # Utilities
+│   ├── contact.ts       # Contact form types, limits and sending
 │   ├── faqData.ts       # Chat FAQ data
 │   └── utils.ts         # Helper functions
 ├── public/              # Static assets
@@ -130,6 +134,13 @@ git push origin main
 # Visit vercel.com and import the repository
 # It will auto-deploy on every push
 ```
+
+The contact form posts to `app/api/contact`, which emails me through [Resend](https://resend.com). It reads these environment variables:
+
+- `RESEND_API_KEY` (required): an API key with sending access. The Resend account has to be opened with the address that receives the messages, because Resend's shared sender only delivers there.
+- `CONTACT_FROM` (optional): a sender on a domain verified in Resend, in place of the shared one.
+
+Redeploy after adding or changing them. Without a key, the form tells visitors that the message was not sent and points them to my email. In Docker, pass the key at run time with `-e RESEND_API_KEY`.
 
 ### **Docker & Kubernetes**
 
