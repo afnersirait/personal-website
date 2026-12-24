@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { checkBotId } from "botid/server";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL, CONTACT_LIMITS, type SendResult } from "@/lib/contact";
 
@@ -22,6 +23,21 @@ function readField(body: Record<string, unknown>, field: keyof typeof CONTACT_LI
   return text && text.length <= CONTACT_LIMITS[field] ? text : null;
 }
 
+/**
+ * Vercel BotID, an invisible captcha. It needs the matching <BotIdClient> in
+ * app/layout.tsx and only works on Vercel, so other hosts have to switch it off
+ * themselves. If the check can't run, the message is refused, not let through.
+ */
+async function isBlockedAsBot() {
+  if (process.env.CONTACT_BOT_CHECK === "off") return false;
+  try {
+    return (await checkBotId()).isBot !== false;
+  } catch (error) {
+    console.error("Contact form: the bot check could not run.", error);
+    return true;
+  }
+}
+
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object" || body.botcheck) return answer("failed", 400);
@@ -39,6 +55,8 @@ export async function POST(request: Request) {
     console.error("Contact form: RESEND_API_KEY is not set.");
     return answer("failed", 503);
   }
+
+  if (await isBlockedAsBot()) return answer("failed", 403);
 
   const payload = JSON.stringify({
     from: process.env.CONTACT_FROM || DEFAULT_FROM,

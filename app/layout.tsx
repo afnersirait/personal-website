@@ -3,6 +3,8 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Analytics } from "@vercel/analytics/react";
+import { BotIdClient } from "botid/client";
+import { CONTACT_API_PATH } from "@/lib/contact";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -51,6 +53,9 @@ export default function RootLayout({
       className={`dark ${barlow.variable} ${barlowCondensed.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <BotIdClient protect={[{ path: CONTACT_API_PATH, method: "POST" }]} />
+      </head>
       <body className="font-sans">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <ThemeProvider defaultTheme="dark" storageKey={themeStorageKey}>
