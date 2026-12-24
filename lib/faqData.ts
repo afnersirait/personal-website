@@ -23,7 +23,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["work", "job", "company", "employer", "position"],
     question: "Where does Afner work?",
-    answer: "Afner currently works as an AI & Data Analyst at Feedloop.ai, where he focuses on solving problems and creating impactful data solutions.",
+    answer: "Afner currently works as a DevSecOps Engineer at Feedloop.ai, where he focuses on building reliable, secure, and scalable infrastructure.",
     category: "about"
   },
   

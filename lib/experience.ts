@@ -32,8 +32,8 @@ export const experiences: Experience[] = [
     description:
       "Responsible for managing and optimizing cloud infrastructure and deployment workflows, ensuring system reliability, scalability, and security. Supported development teams through automation and CI/CD implementation to streamline product delivery and operational efficiency.",
     achievements: [
-      "Implementation NGPAM (Next Generation Privileged Access Management) System using Delinea.",
-      "Enhancement NPAM (Network Privilege Access Management) System.",
+      "Implemented a privileged access management (PAM) system.",
+      "Enhanced privileged access management for network access.",
       "Troubleshot and resolved infrastructure and application issues to maintain system performance and stability.",
       "Managed containerized applications using Docker and Kubernetes (GKE/EKS/AKS), ensuring high availability and scalability.",
       "Collaborated with development teams to optimize build, test, and release workflows, improving deployment velocity.",
