@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -66,12 +67,18 @@ const Navigation = () => {
             <ThemeToggle />
             <Button
               variant="ghost"
-              className="-mr-3 h-11 px-3 md:hidden"
+              size="icon"
+              className="-mr-2.5 md:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
+              aria-label="Menu"
             >
-              {isMenuOpen ? "Close" : "Menu"}
+              {isMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
             </Button>
           </div>
         </div>
