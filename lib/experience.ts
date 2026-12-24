@@ -1,12 +1,14 @@
 // Work history, shared by the Resume section and the career track in the hero.
 // `start` and `end` are "YYYY-MM"; leave `end` out for the current role.
 // `end` is the last month worked, so "Oct 2025" is 2025-10.
+// `trackStart` is for a role where work on one track began later than the role itself.
 
 export type Track = "infra" | "data";
 
 export interface Experience {
   id: string;
   tracks: Track[];
+  trackStart?: Partial<Record<Track, string>>;
   start: string;
   end?: string;
   title: string;
@@ -83,6 +85,7 @@ export const experiences: Experience[] = [
   {
     id: "deloitte",
     tracks: ["infra", "data"],
+    trackStart: { infra: "2024-03" },
     start: "2023-01",
     end: "2025-06",
     title: "AI & Data Analyst",
