@@ -32,7 +32,7 @@ export const experiences: Experience[] = [
     description:
       "Responsible for managing and optimizing cloud infrastructure and deployment workflows, ensuring system reliability, scalability, and security. Supported development teams through automation and CI/CD implementation to streamline product delivery and operational efficiency.",
     achievements: [
-      "Kept production and disaster recovery environments at 99% uptime, across on-premise servers, load balancers, and VMs.",
+      "Kept production and disaster recovery environments highly available across on-premise servers, load balancers, and VMs.",
       "Led the final phase of the VMware to Proxmox hypervisor migration with zero downtime.",
       "Improved disk I/O 10x on Windows VMs running on Proxmox.",
       "Built high availability for IIS, SQL Server, and RabbitMQ to support a privileged access management application.",

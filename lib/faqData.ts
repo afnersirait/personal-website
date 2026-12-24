@@ -28,7 +28,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["achieve", "achieved", "achievement", "accomplishment", "accomplished", "result", "impact", "proud", "proudest", "highlight", "success", "strength", "improve", "improved", "why should we hire", "why hire", "pencapaian", "prestasi", "hasil kerja", "kelebihan"],
     question: "What are Afner's biggest results?",
-    answer: "A few results from Afner's work:\n• 99% uptime for production and disaster recovery environments\n• 10x faster disk I/O on Windows VMs running on Proxmox\n• The final phase of a VMware to Proxmox migration, led with zero downtime\n• 10+ data pipelines and 20+ data models used by multiple departments\n• 10+ GitLab CI/CD pipelines for cloud AI applications",
+    answer: "A few results from Afner's work:\n• 10x faster disk I/O on Windows VMs running on Proxmox\n• Production and disaster recovery environments kept highly available\n• The final phase of a VMware to Proxmox migration, led with zero downtime\n• 10+ data pipelines and 20+ data models used by multiple departments\n• 10+ GitLab CI/CD pipelines for cloud AI applications",
     category: "experience"
   },
   {
@@ -116,7 +116,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["virtualization", "virtual machine", "vm", "vmware", "proxmox", "hypervisor", "linux", "windows", "server", "on-premise", "on premise", "on-prem", "migration", "high availability", "uptime", "disaster recovery", "migrasi"],
     question: "What infrastructure has Afner managed?",
-    answer: "Afner manages on-premise servers, load balancers, and VMs for production and disaster recovery at 99% uptime. He led the final phase of a VMware to Proxmox migration and works with both Linux (Ubuntu, RHEL) and Windows Server.",
+    answer: "Afner manages on-premise servers, load balancers, and VMs, and keeps production and disaster recovery highly available. He led the final phase of a VMware to Proxmox migration and works with both Linux (Ubuntu, RHEL) and Windows Server.",
     category: "skills"
   },
   {
