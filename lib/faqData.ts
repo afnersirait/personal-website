@@ -11,7 +11,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["who", "about", "introduce", "yourself", "afner"],
     question: "Who is Afner Sirait?",
-    answer: "Afner Sirait is a Data & DevSecOps Engineer with 3+ years of experience in Cloud, Infrastructure, Security, Data architecture, ETL pipelines, analytics, and DevOps. He is an Engineering graduate from Universitas Gadjah Mada and currently works as an DevSecOps Engineer at Feedloop.ai.",
+    answer: "Afner Sirait is a Data & DevSecOps Engineer with 4+ years of experience in Cloud, Infrastructure, Security, Data architecture, ETL pipelines, analytics, and DevOps. He is an Engineering graduate from Universitas Gadjah Mada and currently works as an DevSecOps Engineer at Feedloop.ai.",
     category: "about"
   },
   {
@@ -51,7 +51,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["experience", "years", "how long", "career"],
     question: "How much experience does Afner have?",
-    answer: "Afner has 3+ years of professional experience in data engineering, data analysis, and DevOps roles.",
+    answer: "Afner has 4+ years of professional experience in data engineering, data analysis, and DevOps roles.",
     category: "experience"
   },
   {

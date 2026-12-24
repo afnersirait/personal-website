@@ -35,7 +35,7 @@ const About = () => (
 
       <div className="mt-10 grid gap-x-12 gap-y-5 leading-relaxed text-muted lg:grid-cols-2">
         <p>
-          With over 3+ years of experience in Data and Software Engineering (DevSecOps, AI &amp; Data), I specialize in
+          With over 4+ years of experience in Data and Software Engineering (DevSecOps, AI &amp; Data), I specialize in
           building modern, and reliable systems. My journey in tech started with a curiosity about how things work,
           which evolved into a passion for creating solutions that make a difference.
         </p>
