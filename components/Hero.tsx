@@ -43,7 +43,7 @@ const Hero = () => (
           </ul>
         </div>
       </div>
-      <ProfilePicture className="order-first h-56 w-full object-[50%_30%] sm:order-none sm:h-64 sm:w-52 lg:h-80 lg:w-72" />
+      <ProfilePicture className="order-first h-64 w-full object-[50%_10%] sm:order-none sm:w-52 lg:h-[23rem] lg:w-[18.5rem]" />
     </div>
 
     <div className="mt-14 lg:mt-16">
