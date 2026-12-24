@@ -9,15 +9,17 @@ import { ChatAssistant } from "@/components/ChatAssistant";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
-      <Hero />
-      <About />
-      <Resume />
-      <Portfolio />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Resume />
+        <Portfolio />
+        <Contact />
+      </main>
       <Footer />
       <ChatAssistant />
-    </main>
+    </>
   );
 }

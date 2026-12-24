@@ -1,10 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Analytics } from "@vercel/analytics/react";
 
-const inter = Inter({ subsets: ["latin"] });
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-display",
+});
+
+const themeStorageKey = "personal-website-theme";
+
+// Sets the saved theme before first paint, so the page never flashes the wrong one.
+const themeScript = `try{var t=localStorage.getItem("${themeStorageKey}");if(t==="light")document.documentElement.classList.replace("dark","light")}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "Afner Sirait - Portfolio & Resume",
@@ -31,9 +46,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider defaultTheme="dark" storageKey="personal-website-theme">
+    <html
+      lang="en"
+      className={`dark ${barlow.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeProvider defaultTheme="dark" storageKey={themeStorageKey}>
           {children}
         </ThemeProvider>
         <Analytics />

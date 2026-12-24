@@ -99,7 +99,7 @@ export const faqData: FAQItem[] = [
   {
     keywords: ["hello", "hi", "hey", "greetings"],
     question: "Hello!",
-    answer: "Hi there! 👋 I'm Afner's assistant. I can help answer questions about Afner's background, skills, experience, and how to get in touch. What would you like to know?",
+    answer: "Hi there! I'm Afner's assistant. I can help answer questions about Afner's background, skills, experience, and how to get in touch. What would you like to know?",
     category: "general"
   },
   {

@@ -1,110 +1,98 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { name: "About", id: "about" },
+  { name: "Resume", id: "resume" },
+  { name: "Portfolio", id: "portfolio" },
+  { name: "Contact", id: "contact" },
+];
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [current, setCurrent] = useState("");
 
+  // Marks the section that crosses the upper third of the screen.
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setCurrent(visible.target.id);
+      },
+      { rootMargin: "-33% 0px -66% 0px" }
+    );
+    document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
-  const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Resume", href: "#resume" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-lg border-b-2 border-primary/20"
-          : "bg-transparent backdrop-blur-none border-b-2 border-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("#home");
-            }}
-            className="text-xl font-bold text-primary hover:text-primary/80 transition-colors"
-          >
-            AS
+    <header className="fixed inset-x-0 top-0 z-40 border-b bg-background">
+      <nav aria-label="Main" className="page">
+        <div className="flex h-14 items-center justify-between">
+          <a href="#home" className="flex h-11 items-center font-display text-xl font-semibold">
+            Afner Sirait
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="text-foreground/80 hover:text-primary transition-colors font-medium"
-              >
-                {item.name}
-              </a>
-            ))}
-            <ThemeToggle />
-          </div>
-
-          {/* Mobile Menu Button & Theme Toggle */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1">
+            <ul className="hidden items-center md:flex">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={current === item.id ? "true" : undefined}
+                    className={cn(
+                      "flex h-11 items-center px-3 underline-offset-[6px] transition-colors hover:text-foreground",
+                      current === item.id ? "font-medium text-foreground underline decoration-2" : "text-muted"
+                    )}
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <ThemeToggle />
             <Button
               variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="-mr-3 h-11 px-3 md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? "Close" : "Menu"}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-2 bg-background/95 backdrop-blur-md rounded-lg mt-2 shadow-lg">
+        {isMenuOpen && (
+          <ul id="mobile-menu" className="border-t py-2 md:hidden">
             {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-accent rounded-md transition-colors"
-              >
-                {item.name}
-              </a>
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex h-12 items-center font-display text-2xl font-medium"
+                >
+                  {item.name}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 
