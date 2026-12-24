@@ -33,12 +33,18 @@ const handovers = roles
   .map((role, i) => ({ at: role.from, index: i, previous: roles[i - 1] }))
   .filter(({ index, previous }) => previous && !previous.tracks.some((t) => roles[index].tracks.includes(t)));
 
+// Where a role's bar begins on a lane: with the role, unless that work started later.
+const laneFrom = (role: Experience & { from: number }, lane: Track) => {
+  const start = role.trackStart?.[lane];
+  return start ? toMonths(start) : role.from;
+};
+
 const pct = (months: number) => `${(months / TOTAL_MONTHS) * 100}%`;
 const px = (months: number) => months * PX_PER_MONTH;
 
 // A hairline separates two roles that follow each other on the same lane.
 const gapAfter = (to: number, lane: Track) =>
-  roles.some((role) => role.from === to && role.tracks.includes(lane)) ? 3 : 0;
+  roles.some((role) => role.tracks.includes(lane) && laneFrom(role, lane) === to) ? 3 : 0;
 const delay = (index: number) => ({ animationDelay: `${200 + index * 260}ms` });
 
 const RoleLabel = ({ role, className, style }: { role: Experience; className?: string; style?: React.CSSProperties }) => (
@@ -72,7 +78,7 @@ const HorizontalTrack = () => (
             <div
               key={role.id}
               className={cn("draw-x absolute top-0 h-[11px]", laneColor[lane])}
-              style={{ left: pct(role.from), width: `calc(${pct(role.to - role.from)} - ${gapAfter(role.to, lane)}px)`, ...delay(i) }}
+              style={{ left: pct(laneFrom(role, lane)), width: `calc(${pct(role.to - laneFrom(role, lane))} - ${gapAfter(role.to, lane)}px)`, ...delay(i) }}
             />
           ) : null
         )}
@@ -145,7 +151,7 @@ const VerticalTrack = () => (
                   className={cn("draw-y absolute inset-x-0", laneColor[lane])}
                   style={{
                     top: px(TOTAL_MONTHS - role.to) + gapAfter(role.to, lane),
-                    height: px(role.to - role.from) - gapAfter(role.to, lane),
+                    height: px(role.to - laneFrom(role, lane)) - gapAfter(role.to, lane),
                     ...delay(i),
                   }}
                 />
