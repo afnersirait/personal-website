@@ -28,21 +28,21 @@ const categories: ProjectCategory[] = [
       {
         title: "Real-Time Data Pipeline & Analytics",
         description:
-          "End-to-end data pipeline processing millions of events daily. Features real-time ETL, data warehousing, automated ML model training, and interactive dashboards.",
+          "End-to-end pipeline on simulated user events: Kafka ingestion, Spark streaming, dbt models for the warehouse, and a weekly ML training job in Airflow.",
         tags: ["Apache Kafka", "Spark", "Airflow", "BigQuery", "Python", "dbt"],
         github: "https://github.com/afnersirait/data-pipeline",
       },
       {
         title: "AI-Powered Business Intelligence",
         description:
-          "Intelligent BI platform with natural language queries, automated insights generation, anomaly detection, and predictive forecasting using custom ML models.",
-        tags: ["Python", "TensorFlow", "Power BI", "SQL", "scikit-learn"],
+          "BI app that turns plain-English questions into SQL, with automated insights, anomaly detection, and time-series forecasting behind a React dashboard.",
+        tags: ["Python", "FastAPI", "scikit-learn", "Prophet", "SQL", "React"],
         github: "https://github.com/afnersirait/ai-bi-platform",
       },
       {
         title: "Customer Churn Prediction System",
         description:
-          "Machine learning system predicting customer churn with 92% accuracy. Features automated feature engineering, model retraining pipeline, and explainable AI.",
+          "Machine learning system that predicts customer churn, trained on synthetic data. Features automated feature engineering, a retraining pipeline, and SHAP explanations.",
         tags: ["Python", "XGBoost", "MLflow", "FastAPI", "PostgreSQL"],
         github: "https://github.com/afnersirait/churn-prediction",
       },
@@ -54,16 +54,16 @@ const categories: ProjectCategory[] = [
     name: "DevSecOps & Automation",
     projects: [
       {
-        title: "Production-Grade Kubernetes Platform",
+        title: "Kubernetes Platform",
         description:
-          "Self-healing Kubernetes cluster with auto-scaling, service mesh, centralized logging (ELK), monitoring (Prometheus/Grafana), and CI/CD pipeline using ArgoCD.",
+          "Kubernetes platform setup for AWS EKS with auto-scaling, an Istio service mesh, centralized logging (Elasticsearch, Fluentd, Kibana), Prometheus/Grafana monitoring, and GitOps deployment using ArgoCD.",
         tags: ["Kubernetes", "Docker", "Terraform", "ArgoCD", "Prometheus"],
         github: "https://github.com/afnersirait/k8s-platform",
       },
       {
-        title: "Enterprise CI/CD Pipeline with GitOps",
+        title: "CI/CD Pipeline with GitOps",
         description:
-          "Complete CI/CD pipeline using Jenkins, ArgoCD, and GitHub Actions. Automated testing, security scanning, container builds, and deployment with rollback capabilities.",
+          "Complete CI/CD pipeline for a sample app using Jenkins, ArgoCD, and GitHub Actions. Automated testing, security scanning, container builds, and deployment with rollback capabilities.",
         tags: ["Jenkins", "ArgoCD", "Kubernetes", "Docker", "GitHub Actions"],
         github: "https://github.com/afnersirait/cicd-pipeline",
       },
@@ -84,14 +84,14 @@ const categories: ProjectCategory[] = [
       {
         title: "Multi-Cloud Infrastructure Automation",
         description:
-          "Automated infrastructure provisioning across AWS, Azure, and GCP using Terraform. Includes auto-scaling, disaster recovery, and cost optimization with monitoring.",
+          "Automated infrastructure provisioning across AWS, Azure, and GCP using Terraform. Includes auto-scaling, database backups with Ansible, cost reports, and Prometheus monitoring.",
         tags: ["Terraform", "Ansible", "AWS", "Azure", "Prometheus", "Grafana"],
         github: "https://github.com/afnersirait/multi-cloud-infra",
       },
       {
         title: "Cloud Cost Optimization Platform",
         description:
-          "Automated cloud cost analysis and optimization tool. Identifies unused resources, right-sizing opportunities, and implements auto-shutdown policies with detailed reports.",
+          "Automated AWS cost analysis and optimization tool. Identifies unused resources, right-sizing opportunities, and implements auto-shutdown policies with detailed reports.",
         tags: ["Python", "AWS Cost Explorer", "Terraform", "Lambda"],
         github: "https://github.com/afnersirait/cost-optimizer",
       }
@@ -105,22 +105,22 @@ const categories: ProjectCategory[] = [
       {
         title: "Personal Portfolio Website",
         description:
-          "Modern portfolio website with AI chatbot, dark mode, smooth animations, and production-grade Kubernetes deployment. Features Google Gemini AI integration.",
-        tags: ["Next.js", "TailwindCSS", "TypeScript", "Gemini AI", "Kubernetes"],
+          "This website: a career timeline drawn to scale, an assistant with prepared answers, dark mode, and a contact form with bot protection. Hosted on Vercel, with Docker and Kubernetes files in the repo.",
+        tags: ["Next.js", "TailwindCSS", "TypeScript", "Vercel", "Docker"],
         github: "https://github.com/afnersirait/personal-website",
       },
       {
         title: "AI Content Generator",
         description:
-          "AI-powered content generation platform with multi-model support (GPT-4, Claude, Gemini), content quality scoring, usage analytics, and A/B testing for prompts.",
-        tags: ["React", "OpenAI", "LangChain", "FastAPI", "Docker"],
+          "Web app that writes blog posts, marketing copy, emails, and social posts with GPT-4, with controls for tone, length, and keywords.",
+        tags: ["React", "OpenAI", "FastAPI", "Docker"],
         github: "https://github.com/afnersirait/ai-content-generator",
       },
       {
         title: "E-Commerce Platform",
         description:
-          "Full-featured e-commerce platform with product management, shopping cart, secure payment integration, and real-time inventory tracking.",
-        tags: ["React", "Node.js", "MongoDB", "Stripe", "Redis"],
+          "E-commerce platform with product management, shopping cart, Stripe payments, and stock that updates with every order.",
+        tags: ["React", "Node.js", "MongoDB", "Stripe"],
         github: "https://github.com/afnersirait/ecommerce-platform",
       },
     ],

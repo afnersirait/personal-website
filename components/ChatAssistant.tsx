@@ -83,6 +83,7 @@ export function ChatAssistant() {
   const quickQuestions = [
     "Who is Afner?",
     "What are his skills?",
+    "What has he achieved?",
     "How to contact?",
     "Download resume",
   ];

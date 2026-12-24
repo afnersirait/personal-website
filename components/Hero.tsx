@@ -19,8 +19,8 @@ const Hero = () => (
         </h1>
         <p className="mt-4 font-display text-2xl font-medium sm:text-3xl">DevSecOps &amp; Data Engineer</p>
         <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-muted">
-          4+ years of experience in Data and Software Engineering (DevSecOps, Data Architecture, ETL pipelines, &amp; Analytics).
-          Engineering graduate from Universitas Gadjah Mada. Currently working as DevSecOps Engineer at Feedloop.ai.
+          4+ years in DevSecOps and data engineering. At Feedloop.ai I keep production at 99.9% uptime, made VM disk I/O
+          10x faster, and built 10+ data pipelines. Engineering graduate from Universitas Gadjah Mada.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <a href="#portfolio" className={buttonVariants()}>

@@ -1,6 +1,6 @@
 # Chat Assistant Guide
 
-Your website now has an **AI-powered FAQ chatbot** to help visitors learn about Afner! 🤖💬
+Your website has an **FAQ chat with prepared answers** (no AI model behind it) to help visitors learn about Afner! 🤖💬
 
 ## ✨ Features
 
@@ -52,7 +52,7 @@ Your website now has an **AI-powered FAQ chatbot** to help visitors learn about 
 
 ## 📋 FAQ Categories
 
-The chatbot has **20+ pre-defined FAQs** organized into categories:
+The chatbot has **30+ pre-defined FAQs** organized into categories:
 
 1. **About** - Background, education, current role
 2. **Skills** - Technical expertise, programming languages
@@ -121,6 +121,7 @@ Contains:
 ```typescript
 export interface FAQItem {
   keywords: string[];
+  hints?: string[];
   question: string;
   answer: string;
   category: string;
@@ -175,7 +176,9 @@ export const faqData: FAQItem[] = [
 **Tips:**
 - Add multiple keywords for better matching
 - Use lowercase keywords
-- Include variations (e.g., "who", "about", "introduce")
+- Include variations (e.g., "certificate", "certified"); plurals are handled for you
+- Keywords match whole words only, in English or Indonesian
+- Put everyday words (e.g., "work", "data") in `hints`: they only decide when no keyword matches
 - Keep answers concise but informative
 
 ### **Changing Welcome Message**
@@ -229,10 +232,10 @@ className="h-14 w-14"  // Button dimensions
 ### **Keyword Matching Algorithm**
 
 1. **User sends message**: "What are Afner's skills?"
-2. **Convert to lowercase**: "what are afner's skills?"
+2. **Split into whole words**: "what", "are", "afner", "skill"
 3. **Check all FAQs**: Loop through faqData
-4. **Count keyword matches**: "skills" matches → 1 point
-5. **Find best match**: FAQ with most keyword matches
+4. **Score matches**: a keyword outweighs any hint, and a phrase outweighs a single word
+5. **Find best match**: highest score, and the first one in the list on a tie
 6. **Return answer**: Display matched FAQ answer
 
 ### **Example Flow**
@@ -415,7 +418,7 @@ const data = await response.json();
 ### **User Benefits**
 - 🎯 **Quick answers** - No need to search website
 - 💬 **Interactive** - Engaging user experience
-- 📚 **Comprehensive** - 20+ FAQs covered
+- 📚 **Comprehensive** - 30+ FAQs covered
 - 🤝 **Helpful** - Guides users to contact info
 
 ## 📚 Resources
@@ -432,6 +435,6 @@ const data = await response.json();
 
 ---
 
-**Your website now has an intelligent FAQ chatbot! 🤖✨**
+**Your website has an FAQ chat with prepared answers! 🤖✨**
 
 Visitors can instantly get answers about Afner's background, skills, and how to get in touch!

@@ -11,7 +11,7 @@ This is my personal portfolio website where I showcase my journey in data engine
 -  **Career Track**: Work history drawn to scale on two lanes, infrastructure and data (design notes in `DESIGN.md`)
 -  **Mobile-First**: Works perfectly on any device - phone, tablet, or desktop
 -  **Lightning Fast**: Built with Next.js 14 for optimal performance
--  **AI-Powered Chat**: Integrated Google Gemini AI to answer questions about my background
+-  **Chat Assistant**: Answers common questions about my background from a prepared list, with no API calls
 -  **Dark Mode**: Toggle between light and dark themes
 -  **Interactive Resume**: Downloadable CV with detailed work experience and skills
 -  **Quiet Motion**: One opening animation on the career track, turned off for reduced-motion visitors
@@ -22,9 +22,9 @@ The website is organized into several sections to give you a complete picture of
 - **🏠 Home**: Introduction with my profile, current role, and quick links to my work
 - **👤 About**: My background, journey in tech, and core competencies in data engineering and DevOps
 - **📄 Resume**: Detailed work experience at Deloitte and Feedloop, education from UGM, technical skills, certifications, and languages
-- **💼 Portfolio**: Showcase of projects I've worked on (coming soon with real projects!)
+- **💼 Portfolio**: Projects I've built, each with its code on GitHub
 - **📧 Contact**: Multiple ways to reach me - email, phone, or through the contact form
-- **🤖 AI Chat Assistant**: A smart chatbot powered by Google Gemini that can answer questions about my experience, skills, and background
+- **🤖 Chat Assistant**: Matches questions about my experience, skills, and background to prepared answers in `lib/faqData.ts`
 
 ## Tech Stack
 
@@ -37,9 +37,8 @@ I chose these technologies based on my experience and their industry relevance:
 - **Lucide React** - Beautiful, consistent icons
 - **shadcn/ui** - High-quality, accessible UI components
 
-**AI Integration:**
-- **Google Gemini AI** - Free AI API for the intelligent chat assistant
-- **Custom API Routes** - Next.js API routes for backend logic
+**Backend:**
+- **Custom API Route** - A Next.js API route delivers the contact form
 
 **DevOps & Deployment:**
 - **Docker** - Containerization for consistent deployments
@@ -66,10 +65,8 @@ cd personal-website
 # Install dependencies
 npm install
 
-# Set up environment variables (for AI chat)
+# Set up environment variables (for the contact form)
 # Create .env.local and add:
-# GOOGLE_API_KEY=your_gemini_api_key_here
-# For the contact form, also add:
 # RESEND_API_KEY=your_resend_api_key_here
 
 # Run development server
@@ -87,14 +84,13 @@ npm start        # Start production server
 npm run lint     # Run ESLint
 ```
 
-For detailed setup instructions, check out the [AI_CHAT_SETUP.md](AI_CHAT_SETUP.md) guide.
+For detailed setup instructions, check out the [setup guide](guideline/SETUP.md).
 
 ## 📂 Project Structure
 
 ```
 personal-website/
 ├── app/                    # Next.js 14 App Router
-│   ├── api/chat/          # AI chat API endpoint
 │   ├── api/contact/       # Delivers the contact form
 │   ├── globals.css        # Global styles & animations
 │   ├── layout.tsx         # Root layout
@@ -106,7 +102,7 @@ personal-website/
 │   ├── Resume.tsx        # Work experience & education
 │   ├── Portfolio.tsx     # Projects showcase
 │   ├── Contact.tsx       # Contact form
-│   ├── ChatAssistant.tsx # AI chatbot
+│   ├── ChatAssistant.tsx # Chat with prepared answers
 │   └── ...
 ├── lib/                  # Utilities
 │   ├── contact.ts       # Contact form types, limits and sending
@@ -147,7 +143,7 @@ Redeploy after adding or changing them. Without a key, the form tells visitors t
 
 ### **Docker & Kubernetes**
 
-For production-grade deployments, I've included Docker and Kubernetes configurations:
+The live site runs on Vercel. To host it elsewhere, I've included Docker and Kubernetes configurations:
 
 ```bash
 # Build Docker image
