@@ -139,8 +139,11 @@ The contact form posts to `app/api/contact`, which emails me through [Resend](ht
 
 - `RESEND_API_KEY` (required): an API key with sending access. The Resend account has to be opened with the address that receives the messages, because Resend's shared sender only delivers there.
 - `CONTACT_FROM` (optional): a sender on a domain verified in Resend, in place of the shared one.
+- `CONTACT_BOT_CHECK` (optional): set it to `off` outside Vercel, see below.
 
-Redeploy after adding or changing them. Without a key, the form tells visitors that the message was not sent and points them to my email. In Docker, pass the key at run time with `-e RESEND_API_KEY`.
+Bots are kept out by [Vercel BotID](https://vercel.com/docs/botid), an invisible captcha that needs no account or key. It only works on Vercel; anywhere else the form refuses every message unless the check is switched off.
+
+Redeploy after adding or changing them. Without a key, the form tells visitors that the message was not sent and points them to my email. In Docker, run with `-e RESEND_API_KEY -e CONTACT_BOT_CHECK=off`.
 
 ### **Docker & Kubernetes**
 
