@@ -45,10 +45,10 @@ export const experiences: Experience[] = [
     id: "data-feedloop",
     tracks: ["data"],
     start: "2025-09",
-    end: "2026-03",
+    end: "2026-02",
     title: "AI & Data Analyst",
     company: "Feedloop.ai",
-    period: "Sep 2025 - Mar 2026",
+    period: "Sep 2025 - Feb 2026",
     description:
       "Responsible for designing data architecture, developing data pipelines, building data models, and performing analytical workflows to support data-driven decision-making. Ensure data quality, security, and compliance across data processes and systems.",
     achievements: [
@@ -63,10 +63,10 @@ export const experiences: Experience[] = [
     id: "devops-feedloop",
     tracks: ["infra"],
     start: "2025-06",
-    end: "2025-10",
+    end: "2025-09",
     title: "DevOps Engineer",
     company: "Feedloop.ai",
-    period: "Jun 2025 - Oct 2025",
+    period: "Jun 2025 - Sep 2025",
     description:
       "Responsible for managing and optimizing cloud infrastructure and deployment workflows, ensuring system reliability, scalability, and security. Supported development teams through automation and CI/CD implementation to streamline product delivery and operational efficiency.",
     achievements: [

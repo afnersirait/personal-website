@@ -19,7 +19,7 @@ const Hero = () => (
         </h1>
         <p className="mt-4 font-display text-2xl font-medium sm:text-3xl">DevSecOps &amp; Data Engineer</p>
         <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-muted">
-          3+ years of experience in Data and Software Engineering (DevSecOps, Data Architecture, ETL pipelines, &amp; Analytics).
+          4+ years of experience in Data and Software Engineering (DevSecOps, Data Architecture, ETL pipelines, &amp; Analytics).
           Engineering graduate from Universitas Gadjah Mada. Currently working as DevSecOps Engineer at Feedloop.ai.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
