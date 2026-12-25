@@ -1,4 +1,4 @@
-import { experiences, trackNames, type Experience, type Track } from "@/lib/experience";
+import { experiences, trackLabel, type Experience, type Track } from "@/lib/experience";
 import { cn } from "@/lib/utils";
 
 // Work history drawn to scale: one row per role, grouped by employer, newest
@@ -38,7 +38,7 @@ const roles = experiences.map((role, i) => {
   const bars = role.tracks
     .map((track) => {
       const start = role.trackStart?.[track] ?? role.start;
-      return { track, start, from: toMonths(start), to };
+      return { track, name: trackLabel(role, track), start, from: toMonths(start), to };
     })
     .sort((a, b) => a.from - b.from);
   return { ...role, from, to, bars, order: experiences.length - 1 - i };
@@ -75,14 +75,14 @@ const Bar = ({ bar, order }: { bar: Role["bars"][number]; order: number }) => {
         style={{ left: pct(bar.from), width: pct(bar.to - bar.from), animationDelay: `${200 + order * 260}ms` }}
       />
       <span
-        className={cn("absolute top-0 bg-background px-1 text-sm font-medium leading-[19px]", textColor[bar.track])}
+        className={cn("absolute top-0 whitespace-nowrap bg-background px-1 text-sm font-medium leading-[19px]", textColor[bar.track])}
         style={
           nameAfter
             ? { left: `calc(${pct(bar.to)} + 4px)` }
             : { right: `calc(${pct(TOTAL_MONTHS - bar.from)} + 4px)` }
         }
       >
-        {trackNames[bar.track]}
+        {bar.name}
       </span>
     </div>
   );

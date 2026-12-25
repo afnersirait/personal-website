@@ -2,6 +2,7 @@
 // `start` and `end` are "YYYY-MM"; leave `end` out for the current role.
 // `end` is the last month worked, so "Oct 2025" is 2025-10.
 // `trackStart` is for a role where work on one track began later than the role itself.
+// `trackName` is for a role whose work on a track goes by another name.
 
 export type Track = "infra" | "data";
 
@@ -9,6 +10,7 @@ export interface Experience {
   id: string;
   tracks: Track[];
   trackStart?: Partial<Record<Track, string>>;
+  trackName?: Partial<Record<Track, string>>;
   start: string;
   end?: string;
   title: string;
@@ -19,14 +21,17 @@ export interface Experience {
 }
 
 export const trackNames: Record<Track, string> = {
-  infra: "Infrastructure",
+  infra: "Infra & DevOps",
   data: "Data",
 };
+
+export const trackLabel = (role: Experience, track: Track) => role.trackName?.[track] ?? trackNames[track];
 
 export const experiences: Experience[] = [
   {
     id: "devsecops-feedloop",
     tracks: ["infra"],
+    trackName: { infra: "Infra & DevSecOps" },
     start: "2026-03",
     title: "DevSecOps Engineer",
     company: "Feedloop.ai",

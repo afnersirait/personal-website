@@ -18,7 +18,7 @@ Resume and Portfolio all use it.
 
 | Decision | Reason |
 | --- | --- |
-| Orange means infrastructure, blue means data | Color carries information. It is never used for buttons, links or decoration. The pair also stays distinct for color-blind visitors. |
+| Orange means infrastructure and DevOps, blue means data | Color carries information. It is never used for buttons, links or decoration. The pair also stays distinct for color-blind visitors. |
 | Panel grey (light) and cabinet green-black (dark) | The light grey of electrical cabinets, so neither theme is plain white or plain black. |
 | Buttons are ink on background | Leaves orange and blue free to mean the tracks. |
 | Barlow and Barlow Condensed | Drawn from road signs and equipment plates; the condensed cut fits long job titles on a phone. |
