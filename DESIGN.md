@@ -23,7 +23,7 @@ Portfolio all use it.
 | Buttons are ink on background | Leaves orange and blue free to mean the tracks. |
 | Barlow and Barlow Condensed | Drawn from road signs and equipment plates; the condensed cut fits long job titles on a phone. |
 | 11px bars, 3px corners, no shadows | Bars read as conductors. Only the open chat window and the "Message sent" notice cast a shadow, because they sit above the page. |
-| Projects are a list, not cards | Eleven projects with no real screenshots yet. Stock photos said nothing about them. |
+| Four projects first, seven in a short list | Eleven equal entries hid the strongest ones. The four match the DevSecOps, infrastructure and data engineering work. No stock photos; there are no real screenshots yet. |
 | No percentages on skills or languages | "90%" has no scale behind it. The proficiency wording stays. |
 | Contact section flips the theme | It is the one thing the page asks a visitor to do. |
 | The career track draws in once | It shows the order of the role changes. Nothing else moves, and it is off for `prefers-reduced-motion`. |
