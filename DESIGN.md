@@ -10,9 +10,9 @@ visual language of electrical panels and single-line diagrams.
 ## Idea
 
 Afner trained as an electrical engineer (control and instrumentation) and has
-moved between infrastructure and data roles. The site draws that as two lanes on
-a time scale. The lane bar is the one recurring motif: hero, About, Resume and
-Portfolio all use it.
+moved between infrastructure and data roles. The site draws that as bars on a time
+scale, one color per track. The track bar is the one recurring motif: hero, About,
+Resume and Portfolio all use it.
 
 ## Decisions
 
@@ -26,6 +26,7 @@ Portfolio all use it.
 | Projects are a list, not cards | Eleven projects with no real screenshots yet. Stock photos said nothing about them. |
 | No percentages on skills or languages | "90%" has no scale behind it. The proficiency wording stays. |
 | Contact section flips the theme | It is the one thing the page asks a visitor to do. |
+| The career timeline has one row per role, grouped by employer | An earlier version put all roles on two shared lanes. A reader could not tell which bar belonged to which employer, or that data and infrastructure work ran in parallel at Deloitte. Now every bar is named, and overlapping months are marked. |
 | The career track draws in once | It shows the order of the role changes. Nothing else moves, and it is off for `prefers-reduced-motion`. |
 
 ## Keeping it up to date
