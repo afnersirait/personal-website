@@ -1,5 +1,5 @@
 import DownloadResumeButton from "@/components/DownloadResumeButton";
-import { experiences, trackNames } from "@/lib/experience";
+import { experiences, trackLabel } from "@/lib/experience";
 
 const education = [
   {
@@ -100,7 +100,7 @@ const Resume = () => (
                 {role.tracks.map((track) => (
                   <li key={track} className={`flex items-center gap-2 ${track === "infra" ? "text-infra" : "text-data"}`}>
                     <span className="h-[11px] w-5 bg-current" aria-hidden="true" />
-                    {trackNames[track]}
+                    {trackLabel(role, track)}
                   </li>
                 ))}
               </ul>
