@@ -11,11 +11,14 @@ const education = [
 ];
 
 const skills = {
-  "Programming Languages": ["SQL", "Python", "YAML", "Bash/Shell"],
-  "Data": ["Azure Data Factory", "Microsoft Fabric", "Prefect", "DLT Hub", "SAP HANA DB", "PostgreDB", "MySQLDB", "AWS Redshift", "PowerBI"],
-  "DevOps": ["Kubernetes", "Docker", "Container-D", "Jenkins", "GitLab", "Github", "Azure DevOps"],
-  "Analysis": ["Ms. Excel", "Google Collab", "PowerBI", "Ms. Power Point", "Ms. Word"],
-  "Project Management": ["Notion", "Ms. Teams", "Azure DevOps"],
+  "DevOps": ["Kubernetes", "Docker", "containerd", "Helm", "Argo CD", "Jenkins", "GitLab", "GitHub", "Azure DevOps", "OpenLens"],
+  "Infrastructure": ["Linux (Ubuntu, RHEL)", "Windows Server", "VMware", "Proxmox", "Active Directory", "DNS", "IIS", "Nginx", "Privileged access management (PAM)"],
+  "Cloud": ["Microsoft Azure", "AWS", "Google Cloud", "BytePlus"],
+  "Monitoring": ["Prometheus", "Grafana", "OpenSearch", "Zabbix"],
+  "Data Engineering": ["Microsoft Fabric", "Azure Data Factory", "Azure Databricks", "Apache Airflow", "Apache Spark", "Prefect", "dltHub", "AWS Glue", "AWS Lambda", "Power BI"],
+  "Databases": ["PostgreSQL", "SQL Server", "MySQL", "SAP HANA", "SAP BW", "Snowflake", "AWS Redshift", "Google BigQuery", "ClickHouse"],
+  "Messaging": ["RabbitMQ", "Kafka"],
+  "Programming": ["SQL", "Python", "Bash", "PowerShell", "JavaScript", "HTML", "CSS"],
 };
 
 const certifications = [
